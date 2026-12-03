@@ -6,6 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 import { serviceLocalStorage } from '../services/serviceLocalStorage';
 import { Article } from '../services/constants';
+import { serviceArticle } from '../services/serviceArticle';
 
 @Component({
   imports: [MatButton, MatTableModule, RouterLink, DatePipe],
@@ -14,7 +15,7 @@ import { Article } from '../services/constants';
   templateUrl: './admin-page.html',
 })
 export class AdminPage {
-  private readonly service = inject(serviceLocalStorage);
+  private readonly service = inject(serviceArticle);
   private readonly snackBar = inject(MatSnackBar);
 
   private readonly arAll = signal<Article[]>(this.service.getAll());
