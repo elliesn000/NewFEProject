@@ -13,12 +13,12 @@ import { Observable } from 'rxjs';
   templateUrl: './home-page.html',
 })
 export class HomePage {
-  constructor(private client: serviceArticle){
+  constructor(private client: serviceArticle) {
     this.getProducts();
   }
   getProducts() {
-   const a = this.client.getAll().subscribe(x => {
- console.log(x);
-   });  
+    const a = this.client.getAll().subscribe(x => {
+      console.log(x);
+    });
   }
 }

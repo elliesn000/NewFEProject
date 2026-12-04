@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Article } from './constants';
+import { Article } from '../models/article.model';
 import { map } from 'rxjs';
 
 @Injectable({
@@ -11,16 +11,16 @@ export class serviceArticle {
     constructor(private http: HttpClient) {}
 
     public getAll(): Observable<Article[]> {
-        return this.http.get<Article[]>('https://localhost:7014/api/articles').pipe(map(myAnswers => {
+        return this.http.get<Article[]>('https://localhost:7014/api/articles').pipe(map(articleAnswers => {
             const myTransformedAnswer : Article[] = [];
-            myAnswers.forEach((item) => {
+            articleAnswers.forEach((item) => {
                 myTransformedAnswer.push({
                       id: item.id,
                       title: item.title,
                       content: item.content,
-                      imagePath: item.imagePath,
+                      imageUrl: item.imageUrl,
                       status: item.status,
-                      createdDay: item.createdDay
+                      createdAt: item.createdAt
                 });
             });
             return myTransformedAnswer;
