@@ -2,11 +2,9 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButton } from '@angular/material/button';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
-import { serviceLocalStorage } from '../services/serviceLocalStorage';
-import { Article } from '../services/constants';
-import { serviceArticle } from '../services/serviceArticle';
+import { Article } from '../models/article';
+import { ArticleService } from '../services/article-service';
 
 @Component({
   imports: [MatButton, MatTableModule, RouterLink, DatePipe],
@@ -15,22 +13,25 @@ import { serviceArticle } from '../services/serviceArticle';
   templateUrl: './admin-page.html',
 })
 export class AdminPage {
-  private readonly service = inject(serviceArticle);
-  private readonly snackBar = inject(MatSnackBar);
 
-  private readonly arAll = signal<Article[]>(this.service.getAll());
+  private readonly service = inject(ArticleService);
+  private readonly articles = signal<Article[]>([]);
 
-  protected readonly arLocal = computed(() =>
-    [...this.arAll()].sort(
-      (a, b) => new Date(b.createdDay).getTime() - new Date(a.createdDay).getTime(),
+  constructor() {
+    this.loadArticles();
+  }
+
+  private loadArticles() {
+    this.service.getAll().subscribe((item)=> {
+      this.articles.set(item);
+    })
+  }  
+
+  protected readonly sortedArticles = computed(() =>
+    [...this.articles()].sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     ),
   );
 
-  protected displayedColumns = ['number', 'title', 'imagePath', 'createdDay', 'status'];
-
-  protected renewClick() {
-    this.service.renew();
-    this.arAll.set(this.service.getAll());
-    this.snackBar.open('renew finished', 'close', { duration: 3000 });
-  }
+  protected displayedColumns = ['id', 'title', 'imageUrl', 'createdAt', 'status'];
 }

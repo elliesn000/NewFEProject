@@ -1,14 +1,14 @@
-export type articleStatus = 'draft' | 'published' | 'deleted';
+export type ArticleStatus = 'Draft' | 'Published' | 'Deleted';
 
 export interface Article {
-  id: string;
+  id: number;
   title: string;
   content: string;
   imageUrl: string;
-  status: articleStatus;
+  status: ArticleStatus;
   createdAt: string;
 }
 
-export type ArticleInput = Pick<Article, 'id' | 'title' | 'content' >
+export type ArticleInput = Pick<Article, 'title' | 'content' | 'imageUrl' >
 
 export type ArticleFormValue = Pick<Article, 'title' | 'content' | 'imageUrl' | 'status'>;

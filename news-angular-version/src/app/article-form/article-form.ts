@@ -1,7 +1,7 @@
 import { Component, computed, input, output, linkedSignal } from '@angular/core';
 import { form, FormField, maxLength, pattern, required, submit, validate } from '@angular/forms/signals';
 import { MatInputModule } from '@angular/material/input';
-import { Article, ArticleFormValue } from '../services/constants';
+import { Article, ArticleFormValue } from '../models/article';
 import { FieldError } from './field-error';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { MatButton } from '@angular/material/button';
@@ -28,8 +28,8 @@ export class ArticleForm {
     computation: (articleFrInput): ArticleFormValue => ({
       title: articleFrInput?.title ?? '',
       content: articleFrInput?.content ?? '',
-      imagePath: articleFrInput?.imagePath ?? '',
-      status: articleFrInput?.status ?? 'draft',
+      imageUrl: articleFrInput?.imageUrl ?? '',
+      status: articleFrInput?.status ?? 'Draft',
     }),
   });
 
@@ -48,14 +48,14 @@ export class ArticleForm {
     maxLength(a.content, 1000, { message: 'content is too long, need < 1000 characters' });
     //content-public
     validate(a.content, ({ value, valueOf }) =>
-      valueOf(a.status) === 'public' && value().trim() === ''
+      valueOf(a.status) === 'Published' && value().trim() === ''
         ? { kind: 'contentRequired', message: 'public needs content' }
         : undefined,
     );
 
     //image-public
-    validate(a.imagePath, ({ value, valueOf }) => {
-      if (valueOf(a.status) !== 'public') return undefined;
+    validate(a.imageUrl, ({ value, valueOf }) => {
+      if (valueOf(a.status) !== 'Published') return undefined;
       const path = value().trim();
       if (path === '') {
         return { kind: 'imageRequired', message: 'public needs image' };
@@ -72,8 +72,8 @@ export class ArticleForm {
   //image-normal-warning
   protected readonly imageWarning = computed(() => {
     const v = this.arData();
-    const path = v.imagePath.trim();
-    return v.status === 'draft' && path !== '' && !IMAGE_REGEX.test(path)
+    const path = v.imageUrl.trim();
+    return v.status === 'Draft' && path !== '' && !IMAGE_REGEX.test(path)
       ? 'image link invalid. if you want public, need valid link.'
       : '';
   });
@@ -86,14 +86,14 @@ export class ArticleForm {
       this.saved.emit({
         title: a.title.trim(),
         content: a.content.trim(),
-        imagePath: a.imagePath.trim(),
+        imageUrl: a.imageUrl.trim(),
         status: a.status,
       });
     });
   }
 
   resetForm() {
-    this.arData.set({ title: '', content: '', imagePath: '', status: 'draft' });
+    this.arData.set({ title: '', content: '', imageUrl: '', status: 'Draft' });
     this.arForm().reset();
   }
 }

@@ -13,9 +13,9 @@
 
     <mat-form-field class="w-full">
         <mat-label>Image Link</mat-label>
-        <input matInput [formField]="arForm.imagePath" />
+        <input matInput [formField]="arForm.imageUrl" />
     </mat-form-field>
-    <app-field-error [field]="arForm.imagePath" />
+    <app-field-error [field]="arForm.imageUrl" />
     @if (imageWarning()) {
     <p class="field-warning">{{ imageWarning() }}</p>
     }

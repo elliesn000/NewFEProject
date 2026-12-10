@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatCardModule } from '@angular/material/card';
 import { NewsCard } from '../news-card/news-card';
 import { NewsScrolling } from '../news-scrolling/news-scrolling';
-import { serviceLocalStorage } from '../../services/serviceLocalStorage';
-import { Article, display } from '../../services/constants';
+import { ArticleService } from '../../services/article-service';
+import { display } from '../../services/constants';
+import { Article } from '../../models/article';
 
 @Component({
   imports: [NewsCard, NewsScrolling, MatTabsModule, MatCardModule],
@@ -13,11 +14,21 @@ import { Article, display } from '../../services/constants';
   templateUrl: './news-main.html',
 })
 export class NewsMain {
-  private service = inject(serviceLocalStorage);
+  private service = inject(ArticleService);
+  private readonly articles = signal<Article[]>([]);
 
-  newsdata: Article[] = this.service
-    .getAll()
-    .filter((a) => a.status === 'public')
+  constructor() {
+    this.loadArticles();
+  }
+
+  private loadArticles() {
+    this.service.getAll().subscribe((item)=> {
+      this.articles.set(item);
+    })
+  }
+
+  newsdata: Article[] = this.articles
+    .filter((a) => a.status === 'Published')
     .sort((a, b) => new Date(b.createdDay).getTime() - new Date(a.createdDay).getTime());
 
   highlightArticles = this.newsdata.slice(0, 2);

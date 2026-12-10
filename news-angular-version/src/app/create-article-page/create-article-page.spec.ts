@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PageCreateArticle } from './page-create-article';
+import { CreateArticlePage } from './create-article-page';
 
 describe('PageCreateArticle', () => {
-  let component: PageCreateArticle;
-  let fixture: ComponentFixture<PageCreateArticle>;
+  let component: CreateArticlePage;
+  let fixture: ComponentFixture<CreateArticlePage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PageCreateArticle],
+      imports: [CreateArticlePage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PageCreateArticle);
+    fixture = TestBed.createComponent(CreateArticlePage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

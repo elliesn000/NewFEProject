@@ -1,9 +1,9 @@
 <button matButton="outlined" routerLink="/admin/create">Create New</button>
 
-<table mat-table [dataSource]="arLocal()" class="m-20px w-full mat-shadow-2">
-  <ng-container matColumnDef="number">
+<table mat-table [dataSource]="sortedArticles()" class="m-20px w-full mat-shadow-2">
+  <ng-container matColumnDef="id">
     <th mat-header-cell *matHeaderCellDef>No.</th>
-    <td mat-cell *matCellDef="let article; let i = index">{{ i + 1 }}</td>
+    <td mat-cell *matCellDef="let article; let i = index">{{ article.id }}</td>
   </ng-container>
 
   <ng-container matColumnDef="title">
@@ -11,16 +11,16 @@
     <td mat-cell *matCellDef="let article">{{ article.title }}</td>
   </ng-container>
 
-  <ng-container matColumnDef="imagePath">
+  <ng-container matColumnDef="imageUrl">
     <th mat-header-cell *matHeaderCellDef>Image</th>
     <td mat-cell *matCellDef="let article">
-      <img [src]="article.imagePath" [alt]="article.title" class="w-30" />
+      <img [src]="article.imageUrl" [alt]="article.title" class="w-30" />
     </td>
   </ng-container>
 
-  <ng-container matColumnDef="createdDay">
+  <ng-container matColumnDef="createdAt">
     <th mat-header-cell *matHeaderCellDef>Create Day</th>
-    <td mat-cell *matCellDef="let article">{{ article.createdDay | date: 'dd/MM/yyyy HH:mm' }}</td>
+    <td mat-cell *matCellDef="let article">{{ article.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
   </ng-container>
 
   <ng-container matColumnDef="status">
@@ -36,5 +36,3 @@
     class="cursor-pointer"
   ></tr>
 </table>
-
-<button (click)="renewClick()" matButton="outlined">Renew</button>
