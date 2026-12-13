@@ -17,14 +17,10 @@ export class NewsMain {
   private service = inject(ArticleService);
   private readonly articles = signal<Article[]>([]);
 
-  constructor() {
-    this.loadArticles();
-  }
-
   private loadArticles() {
     this.service.getAll().subscribe((item)=> {
       this.articles.set(item);
-      console.log(this.articles());
+      console.log('full', this.articles());
     })
   }
 
@@ -34,12 +30,17 @@ export class NewsMain {
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
   );
 
-  highlightArticles = this.publishedArticles().slice(0, 2);
-  normalArticles = this.publishedArticles().slice(2, 4);
-  mdArticles = this.publishedArticles().slice(1);
+    constructor() {
+    this.loadArticles();
+    console.log(this.publishedArticles());
+  }
 
-  mostReadArticles = this.publishedArticles();
-  mostCommentedArticles = [...this.publishedArticles()].reverse();
+  highlightArticles = computed(() => this.publishedArticles().slice(0, 2) );
+  normalArticles = computed(() => this.publishedArticles().slice(2, 4) );
+  mdArticles = computed(() => this.publishedArticles().slice(1) );
+
+  mostReadArticles = this.publishedArticles;
+  mostCommentedArticles = computed(() => [...this.publishedArticles()].reverse() );
 
   public landscapeDisplay: display = display.landscape;
   public normalDisplay: display = display.normal;

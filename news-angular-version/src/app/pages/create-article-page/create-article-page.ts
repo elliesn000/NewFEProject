@@ -2,7 +2,7 @@ import { Component, inject, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ArticleForm } from '../../forms/article-form/article-form';
-import { Article, ArticleFormValue, ArticleInput } from '../../models/article';
+import { ArticleInputRequest } from '../../models/article';
 import { ArticleService } from '../../services/article-service';
 
 @Component({
@@ -14,11 +14,14 @@ export class CreateArticlePage {
   private readonly service = inject(ArticleService);
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
-
   private readonly form = viewChild.required(ArticleForm);
 
-  onSave(value: ArticleFormValue) {
-    const article: ArticleInput = { ...value };
+  protected backToAdmin() {
+    this.router.navigate(['/admin']);
+  }
+
+  onSave(value: ArticleInputRequest) {
+    const article: ArticleInputRequest = { ...value };
 
     this.service.add(article).subscribe({
       next: () => {

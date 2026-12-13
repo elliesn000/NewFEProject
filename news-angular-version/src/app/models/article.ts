@@ -9,6 +9,8 @@ export interface Article {
   createdAt: string;
 }
 
-export type ArticleInput = Pick<Article, 'title' | 'content' | 'imageUrl' >
+export type ArticleInputRequest = Pick<Article, 'title' | 'content' | 'imageUrl' >
 
-export type ArticleFormValue = Pick<Article, 'title' | 'content' | 'imageUrl' | 'status'>;
+export type ArticleStatusRequest = Pick<Article, 'status' >
+
+export const IMAGE_REGEX = /^(https?:\/\/|\/).+\.(png|jpe?g|webp|gif)(\?.*)?$/i;

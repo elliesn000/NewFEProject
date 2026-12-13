@@ -1,40 +1,36 @@
 import { Component, computed, input, output, linkedSignal } from '@angular/core';
 import { form, FormField, maxLength, pattern, required, submit, validate } from '@angular/forms/signals';
 import { MatInputModule } from '@angular/material/input';
-import { Article, ArticleFormValue } from '../../models/article';
+import { Article, ArticleInputRequest, IMAGE_REGEX } from '../../models/article';
 import { FieldError } from './field-error';
-import { MatOption, MatSelect } from '@angular/material/select';
 import { MatButton } from '@angular/material/button';
-
 
 const TITLE_REGEX = /^[^<>{}\[\]\\|^`~@#*]+$/u;
 
-const IMAGE_REGEX = /^(https?:\/\/|\/).+\.(png|jpe?g|webp|gif)(\?.*)?$/i;
-
 @Component({
-  imports: [FieldError, MatInputModule, FormField, MatSelect, MatOption, MatButton],
+  imports: [FieldError, MatInputModule, FormField, MatButton],
   selector: 'app-article-form',
   styleUrl: './article-form.scss',
   templateUrl: './article-form.html',
 })
 export class ArticleForm {
   readonly submitLabel = input('Save');
-  readonly submitLabelAll = input ('Submit');
-  readonly arInput = input<Article | null>(null);  
+  readonly articleInput = input<Article | null>(null);
   readonly cancelled = output<void>();
-  readonly saved = output<ArticleFormValue>();
+  readonly saved = output<ArticleInputRequest>();
 
-  readonly arData = linkedSignal({
-    source: this.arInput,
-    computation: (articleFrInput): ArticleFormValue => ({
+  private readonly isPublished = computed(() => this.articleInput()?.status === 'Published');
+
+  readonly articleSignal = linkedSignal({
+    source: this.articleInput,
+    computation: (articleFrInput): ArticleInputRequest => ({
       title: articleFrInput?.title ?? '',
       content: articleFrInput?.content ?? '',
       imageUrl: articleFrInput?.imageUrl ?? '',
-      status: articleFrInput?.status ?? 'Draft',
     }),
   });
 
-  readonly arForm = form(this.arData, (a) => {
+  readonly articleForm = form(this.articleSignal, (a) => {
     //title
     required(a.title, { message: 'title can not empty' });
     validate(a.title, ({ value }) =>
@@ -47,35 +43,24 @@ export class ArticleForm {
 
     //content
     maxLength(a.content, 1500, { message: 'content is too long, need < 1500 characters' });
-    
-    //status-public-content
-    validate(a.content, ({ value, valueOf }) =>
-      valueOf(a.status) === 'Published' && value().trim() === ''
-        ? { kind: 'contentRequired', message: 'public needs content' }
+    validate(a.content, ({ value }) =>
+      this.isPublished() && value().trim() === ''
+        ? { kind: 'contentRequired', message: 'published article need content' }
         : undefined,
     );
-
-    //status-public-image
-    validate(a.imageUrl, ({ value, valueOf }) => {
-      if (valueOf(a.status) !== 'Published') return undefined;
-      const path = value().trim();
-      if (path === '') {
-        return { kind: 'imageRequired', message: 'public needs image' };
-      }
-      if (!IMAGE_REGEX.test(path)) {
-        return { kind: 'imageUrl', message: 'image link is not valid (png, jpg, webp, gif)' };
-      }
-      return undefined;
-    });
-
-    required(a.status, { message: 'choose status' });
+    validate(a.imageUrl, ({ value }) =>
+      this.isPublished() && !IMAGE_REGEX.test(value().trim())
+        ? { kind: 'imageUrl', message: 'published article need a valid image link' }
+        : undefined,
+    );
   });
 
   //image-normal-warning
   protected readonly imageWarning = computed(() => {
-    const v = this.arData();
+    const v = this.articleSignal();
     const path = v.imageUrl.trim();
-    return v.status === 'Draft' && path !== '' && !IMAGE_REGEX.test(path)
+
+    return !this.isPublished() && path !== '' && !IMAGE_REGEX.test(path)
       ? 'image link invalid. if you want public, need valid link.'
       : '';
   });
@@ -83,19 +68,18 @@ export class ArticleForm {
 
   onSubmit(event: Event) {
     event.preventDefault();
-    submit(this.arForm, async () => {
-      const a = this.arData();
+    submit(this.articleForm, async () => {
+      const a = this.articleSignal();
       this.saved.emit({
         title: a.title.trim(),
         content: a.content.trim(),
         imageUrl: a.imageUrl.trim(),
-        status: a.status,
       });
     });
   }
 
   resetForm() {
-    this.arData.set({ title: '', content: '', imageUrl: '', status: 'Draft' });
-    this.arForm().reset();
+    this.articleSignal.set({ title: '', content: '', imageUrl: '' });
+    this.articleForm().reset();
   }
 }

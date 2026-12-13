@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Article, ArticleInput } from '../models/article';
+import { Article, ArticleInputRequest, ArticleStatusRequest } from '../models/article';
 
 @Injectable({ providedIn: 'root' })
 
@@ -18,16 +18,16 @@ export class ArticleService {
     return this.http.get<Article>(`${this.url}/${id}`);
   }
 
-  public add(article: ArticleInput): Observable<Article> {
+  public add(article: ArticleInputRequest): Observable<Article> {
     return this.http.post<Article>(this.url, article);
   }
 
-  public update(id: number, article: ArticleInput): Observable<Article> {
+  public update(id: number, article: ArticleInputRequest): Observable<Article> {
     return this.http.put<Article>(`${this.url}/${id}`, article);
   }
 
-  public updateStatus(id: number, status: Article['status']): Observable<void> {
-    return this.http.patch<void>(`${this.url}/${id}/status`, { status });
+  public updateStatus(id: number, status: ArticleStatusRequest): Observable<void> {
+    return this.http.patch<void>(`${this.url}/${id}/status`, status );
   }
 
 }

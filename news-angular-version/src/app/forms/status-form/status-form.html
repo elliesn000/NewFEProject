@@ -1,1 +1,18 @@
-<p>status-form works!</p>
+<div class="my-5">
+    <form novalidate (submit)="onSubmit($event)">
+        <mat-form-field class="w-full">
+            <mat-label>Status</mat-label>
+            <mat-select [formField]="articleStatusForm.status">
+                <mat-option value="Draft">Draft</mat-option>
+                <mat-option value="Published">Published</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <app-field-error [field]="articleStatusForm.status" />
+
+        <div>
+            <button matButton="outlined" type="submit">{{ submitLabel() }}</button>
+        </div>
+    </form>
+
+</div>

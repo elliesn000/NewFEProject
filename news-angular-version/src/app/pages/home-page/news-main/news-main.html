@@ -2,24 +2,24 @@
 
     <!-- Left Top -->
     <div id="1a" class="mt-5 md:m-0">
-        @if (highlightArticles[0]; as a) {
+        @if (highlightArticles()[0]; as a) {
         <app-news-card class="block" [newsInput]="a" [displayInput]="normalDisplay" />
         }
-        @if (highlightArticles[1]; as b) {
+        @if (highlightArticles()[1]; as b) {
         <app-news-card class="hidden md:block border-t mt-3 pt-3" [newsInput]="b" [displayInput]="noimgDisplay" />
         }
     </div>
 
     <!-- Right -->
     <div id="1b" class="block md:hidden">
-        @for (item of mdArticles; track item.id) {
+        @for (item of mdArticles(); track item.id) {
         <app-news-card class="block" [newsInput]="item" [displayInput]="landscapeDisplay" />
         }
     </div>
 
     <!-- Right-->
     <div id="2a" class="hidden md:block">
-        @for (item of normalArticles; track item.id) {
+        @for (item of normalArticles(); track item.id) {
         <app-news-card class="block mb-5" [newsInput]="item" [displayInput]="normalDisplay" />
         }
     </div>
@@ -29,12 +29,12 @@
         <mat-tab-group>
             <mat-tab label="Most Read">
                 <ng-template matTabContent>
-                    <app-news-scrolling [scrollingInput]="mostReadArticles" />
+                    <app-news-scrolling [scrollingInput]="mostReadArticles()" />
                 </ng-template>
             </mat-tab>
             <mat-tab label="Most Commented">
                 <ng-template matTabContent>
-                    <app-news-scrolling [scrollingInput]="mostCommentedArticles" />
+                    <app-news-scrolling [scrollingInput]="mostCommentedArticles()" />
                 </ng-template>
             </mat-tab>
         </mat-tab-group>

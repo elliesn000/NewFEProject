@@ -1,21 +1,21 @@
 <form novalidate (submit)="onSubmit($event)">
-    <mat-form-field>
+    <mat-form-field class="w-full">
         <mat-label>Title</mat-label>
-        <input matInput [formField]="arForm.title" />
+        <input matInput [formField]="articleForm.title" />
     </mat-form-field>
-    <app-field-error [field]="arForm.title" />
+    <app-field-error [field]="articleForm.title" />
 
     <mat-form-field class="w-full">
         <mat-label>Content</mat-label>
-        <textarea matInput rows="8" [formField]="arForm.content"></textarea>
+        <textarea matInput rows="8" [formField]="articleForm.content"></textarea>
     </mat-form-field>
-    <app-field-error [field]="arForm.content" />
+    <app-field-error [field]="articleForm.content" />
 
     <mat-form-field class="w-full">
         <mat-label>Image Link</mat-label>
-        <input matInput [formField]="arForm.imageUrl" />
+        <input matInput [formField]="articleForm.imageUrl" />
     </mat-form-field>
-    <app-field-error [field]="arForm.imageUrl" />
+    <app-field-error [field]="articleForm.imageUrl" />
     @if (imageWarning()) {
     <p class="field-warning">{{ imageWarning() }}</p>
     }
@@ -26,24 +26,4 @@
         <button matButton="outlined" type="button" (click)="cancelled.emit()">
             Return AdminPage</button>
     </div>
-
-    <mat-form-field class="w-full">
-        <mat-label>Status</mat-label>
-
-        <mat-select [formField]="arForm.status">
-            <mat-option value="Draft">Draft</mat-option>
-            <mat-option value="Published">Published</mat-option>
-        </mat-select>
-    </mat-form-field>
-    <app-field-error [field]="arForm.status" />
-
-    <div class="button">
-        <button matButton="outlined" type="submit">
-            {{ submitLabelAll() }}</button>
-        <button matButton="outlined" type="button" (click)="cancelled.emit()">
-            Return AdminPage</button>
-    </div>
-
-
-
 </form>
