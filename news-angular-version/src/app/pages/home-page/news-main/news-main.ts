@@ -1,11 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatCardModule } from '@angular/material/card';
 import { NewsCard } from '../news-card/news-card';
 import { NewsScrolling } from '../news-scrolling/news-scrolling';
-import { ArticleService } from '../../services/article-service';
-import { display } from '../../services/constants';
-import { Article } from '../../models/article';
+import { ArticleService } from '../../../services/article-service';
+import { display } from '../../../services/constants';
+import { Article } from '../../../models/article';
 
 @Component({
   imports: [NewsCard, NewsScrolling, MatTabsModule, MatCardModule],
@@ -24,19 +24,22 @@ export class NewsMain {
   private loadArticles() {
     this.service.getAll().subscribe((item)=> {
       this.articles.set(item);
+      console.log(this.articles());
     })
   }
 
-  newsdata: Article[] = this.articles
-    .filter((a) => a.status === 'Published')
-    .sort((a, b) => new Date(b.createdDay).getTime() - new Date(a.createdDay).getTime());
+  protected readonly publishedArticles = computed(() =>
+    this.articles()
+      .filter((a) => a.status === 'Published')
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
+  );
 
-  highlightArticles = this.newsdata.slice(0, 2);
-  normalArticles = this.newsdata.slice(2, 4);
-  mdArticles = this.newsdata.slice(1);
+  highlightArticles = this.publishedArticles().slice(0, 2);
+  normalArticles = this.publishedArticles().slice(2, 4);
+  mdArticles = this.publishedArticles().slice(1);
 
-  mostReadArticles = this.newsdata;
-  mostCommentedArticles = [...this.newsdata].reverse();
+  mostReadArticles = this.publishedArticles();
+  mostCommentedArticles = [...this.publishedArticles()].reverse();
 
   public landscapeDisplay: display = display.landscape;
   public normalDisplay: display = display.normal;

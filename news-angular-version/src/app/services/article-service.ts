@@ -8,7 +8,7 @@ import { Article, ArticleInput } from '../models/article';
 export class ArticleService {
 
   private readonly http = inject(HttpClient);
-  private readonly url = 'https://localhost:7014/api/articles';
+  private readonly url = 'http://localhost:5020/api/articles';
 
   public getAll(): Observable<Article[]> {
     return this.http.get<Article[]>(this.url);      
@@ -22,8 +22,8 @@ export class ArticleService {
     return this.http.post<Article>(this.url, article);
   }
 
-  public update(id: number, article: ArticleInput): Observable<void> {
-    return this.http.put<void>(`${this.url}/${id}`, article);
+  public update(id: number, article: ArticleInput): Observable<Article> {
+    return this.http.put<Article>(`${this.url}/${id}`, article);
   }
 
   public updateStatus(id: number, status: Article['status']): Observable<void> {

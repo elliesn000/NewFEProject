@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { Article, display } from '../../services/constants';
+import { display } from '../../../services/constants';
+import { Article } from '../../../models/article';
 
 @Component({
   imports: [MatCardModule],

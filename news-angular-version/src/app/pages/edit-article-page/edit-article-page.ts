@@ -1,9 +1,9 @@
-import { Component, computed, inject, input, OnInit, signal, numberAttribute } from '@angular/core';
+import { Component, inject, input, OnInit, signal, numberAttribute } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { ArticleForm } from '../article-form/article-form';
-import { Article, ArticleFormValue } from '../models/article';
+import { ArticleForm } from '../../forms/article-form/article-form';
+import { Article, ArticleInput } from '../../models/article';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ArticleService } from '../services/article-service';
+import { ArticleService } from '../../services/article-service';
 
 @Component({
   selector: 'app-page-edit-article',
@@ -18,17 +18,15 @@ export class EditArticlePage implements OnInit {
 
   readonly id = input.required({ transform: numberAttribute });
 
-  protected article = signal<Article | null>(null);
-  protected notFound = signal(false);
+  protected article = signal<Article | null>(null);  
 
   ngOnInit() {
     this.service.getById(this.id()).subscribe({
       next: (data) => this.article.set(data),
-      error: () => this.notFound.set(true),
     });
   }
 
- protected onSaved(value: ArticleFormValue) {
+  protected onSaved(value: ArticleInput) {
     this.service.update(this.id(), value).subscribe({
       next: () => {
         this.snackBar
@@ -39,6 +37,7 @@ export class EditArticlePage implements OnInit {
       error: () => this.snackBar.open('update failed', 'close', { duration: 3000 }),
     });
   }
+  
 
   protected backToAdmin() {
     this.router.navigate(['/admin']);

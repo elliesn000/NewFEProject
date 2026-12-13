@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Navbar } from './navbar/navbar';
 import { NavbarSub } from './navbar-sub/navbar-sub';
 import { NewsMain } from './news-main/news-main';
-import { ArticleService } from '../services/article-service';
+import { ArticleService } from '../../services/article-service';
 
 
 @Component({
@@ -12,12 +12,12 @@ import { ArticleService } from '../services/article-service';
   templateUrl: './home-page.html',
 })
 export class HomePage {
-  constructor(private client: ArticleService) {
-    this.getProducts();
-  }
-  getProducts() {
-    const a = this.client.getAll().subscribe(x => {
-      console.log(x);
-    });
-  }
+  // constructor(private client: ArticleService) {
+  //   this.getProducts();
+  // }
+  // getProducts() {
+  //   const a = this.client.getAll().subscribe(x => {
+  //     console.log(x);
+  //   });
+  // }
 }

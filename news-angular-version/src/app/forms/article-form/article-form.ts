@@ -1,7 +1,7 @@
 import { Component, computed, input, output, linkedSignal } from '@angular/core';
 import { form, FormField, maxLength, pattern, required, submit, validate } from '@angular/forms/signals';
 import { MatInputModule } from '@angular/material/input';
-import { Article, ArticleFormValue } from '../models/article';
+import { Article, ArticleFormValue } from '../../models/article';
 import { FieldError } from './field-error';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { MatButton } from '@angular/material/button';
@@ -18,8 +18,9 @@ const IMAGE_REGEX = /^(https?:\/\/|\/).+\.(png|jpe?g|webp|gif)(\?.*)?$/i;
   templateUrl: './article-form.html',
 })
 export class ArticleForm {
-  readonly arInput = input<Article | null>(null);
   readonly submitLabel = input('Save');
+  readonly submitLabelAll = input ('Submit');
+  readonly arInput = input<Article | null>(null);  
   readonly cancelled = output<void>();
   readonly saved = output<ArticleFormValue>();
 
@@ -42,18 +43,19 @@ export class ArticleForm {
         : undefined,
     );
     pattern(a.title, TITLE_REGEX, { message: 'title invalid' });
-    maxLength(a.title, 60, { message: 'title is too long, need < 60 characters' });
+    maxLength(a.title, 200, { message: 'title is too long, need < 200 characters' });
 
     //content
-    maxLength(a.content, 1000, { message: 'content is too long, need < 1000 characters' });
-    //content-public
+    maxLength(a.content, 1500, { message: 'content is too long, need < 1500 characters' });
+    
+    //status-public-content
     validate(a.content, ({ value, valueOf }) =>
       valueOf(a.status) === 'Published' && value().trim() === ''
         ? { kind: 'contentRequired', message: 'public needs content' }
         : undefined,
     );
 
-    //image-public
+    //status-public-image
     validate(a.imageUrl, ({ value, valueOf }) => {
       if (valueOf(a.status) !== 'Published') return undefined;
       const path = value().trim();

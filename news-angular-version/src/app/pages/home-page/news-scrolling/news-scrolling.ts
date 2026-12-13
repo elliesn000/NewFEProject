@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { ScrollingModule } from '@angular/cdk/scrolling';
-import { Article } from '../../models/article';
+import { Article } from '../../../models/article';
 
 @Component({
   imports: [ScrollingModule],
