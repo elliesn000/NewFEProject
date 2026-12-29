@@ -24,7 +24,7 @@ export class AdminPage {
   }
 
   private loadArticles() {
-    this.service.getAll().subscribe((item)=> {
+    this.service.getAllAdmin().subscribe((item)=> {
       console.log(item);
       this.articles.set(item);
     })
