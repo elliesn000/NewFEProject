@@ -1,10 +1,9 @@
 import { Component, inject, input, OnInit, signal, numberAttribute } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-
 import { Article, ArticleInputRequest, ArticleStatusRequest } from '../../models/article';
-
 import { ArticleService } from '../../services/article-service';
+import { AuthApiService } from '../../services/api/auth.service';
 import { ArticleForm } from '../../forms/article-form/article-form';
 import { StatusForm } from '../../forms/status-form/status-form';
 
@@ -13,19 +12,21 @@ import { StatusForm } from '../../forms/status-form/status-form';
   imports: [ArticleForm, RouterLink, StatusForm],
   templateUrl: './edit-article-page.html',
 })
-
 export class EditArticlePage implements OnInit {
   private readonly service = inject(ArticleService);
+  private readonly authService = inject(AuthApiService);
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
 
   readonly id = input.required({ transform: numberAttribute });
 
-  protected article = signal<Article | null>(null);
+  protected readonly article = signal<Article | null>(null);
+
+  protected readonly canEdit = this.authService.canEditArticle;
+  protected readonly canChangeStatus = this.authService.canPublishArticle;
 
   ngOnInit() {
     this.loadArticle();
-
   }
 
   private loadArticle() {
@@ -33,10 +34,11 @@ export class EditArticlePage implements OnInit {
       next: (data) => this.article.set(data),
       error: () => this.snackBar.open('load failed', 'close', { duration: 3000 }),
     });
-
   }
 
   protected onSaved(value: ArticleInputRequest) {
+    if (!this.canEdit()) return;
+
     this.service.update(this.id(), value).subscribe({
       next: () => {
         this.loadArticle();
@@ -50,6 +52,8 @@ export class EditArticlePage implements OnInit {
   }
 
   protected onStatusSaved(value: ArticleStatusRequest) {
+    if (!this.canChangeStatus()) return;
+
     this.service.updateStatus(this.id(), value).subscribe({
       next: () => {
         this.loadArticle();

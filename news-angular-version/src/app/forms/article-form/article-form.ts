@@ -1,5 +1,5 @@
 import { Component, computed, input, output, linkedSignal } from '@angular/core';
-import { form, FormField, maxLength, pattern, required, submit, validate } from '@angular/forms/signals';
+import { form, FormField, maxLength, pattern, readonly as fieldReadonly, required, submit, validate } from '@angular/forms/signals';
 import { MatInputModule } from '@angular/material/input';
 import { Article, ArticleInputRequest, IMAGE_REGEX } from '../../models/article';
 import { FieldError } from './field-error';
@@ -16,6 +16,7 @@ const TITLE_REGEX = /^[^<>{}\[\]\\|^`~@#*]+$/u;
 export class ArticleForm {
   readonly submitLabel = input('Save');
   readonly articleInput = input<Article | null>(null);
+  readonly readOnly = input<boolean>(false);
   readonly cancelled = output<void>();
   readonly saved = output<ArticleInputRequest>();
 
@@ -31,6 +32,7 @@ export class ArticleForm {
   });
 
   readonly articleForm = form(this.articleSignal, (a) => {
+    fieldReadonly(a, () => this.readOnly());
     //title
     required(a.title, { message: 'title can not empty' });
     validate(a.title, ({ value }) =>
@@ -66,8 +68,10 @@ export class ArticleForm {
   });
 
 
-  onSubmit(event: Event) {
+onSubmit(event: Event) {
     event.preventDefault();
+    if (this.readOnly()) return;
+
     submit(this.articleForm, async () => {
       const a = this.articleSignal();
       this.saved.emit({

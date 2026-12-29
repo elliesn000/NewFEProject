@@ -1,29 +1,49 @@
 <form novalidate (submit)="onSubmit($event)">
+  <div [class.opacity-60]="readOnly()" [class.pointer-events-none]="readOnly()">
     <mat-form-field class="w-full">
-        <mat-label>Title</mat-label>
-        <input matInput [formField]="articleForm.title" />
+      <mat-label>Title</mat-label>
+      <input
+        matInput
+        [formField]="articleForm.title"
+        [attr.tabindex]="readOnly() ? -1 : null"
+      />
     </mat-form-field>
     <app-field-error [field]="articleForm.title" />
 
     <mat-form-field class="w-full">
-        <mat-label>Content</mat-label>
-        <textarea matInput rows="8" [formField]="articleForm.content"></textarea>
+      <mat-label>Content</mat-label>
+      <textarea
+        matInput
+        rows="8"
+        [formField]="articleForm.content"
+        [attr.tabindex]="readOnly() ? -1 : null"
+      ></textarea>
     </mat-form-field>
     <app-field-error [field]="articleForm.content" />
 
     <mat-form-field class="w-full">
-        <mat-label>Image Link</mat-label>
-        <input matInput [formField]="articleForm.imageUrl" />
+      <mat-label>Image Link</mat-label>
+      <input
+        matInput
+        [formField]="articleForm.imageUrl"
+        [attr.tabindex]="readOnly() ? -1 : null"
+      />
     </mat-form-field>
     <app-field-error [field]="articleForm.imageUrl" />
-    @if (imageWarning()) {
-    <p class="field-warning">{{ imageWarning() }}</p>
-    }
 
-    <div class="button">
-        <button matButton="outlined" type="submit">
-            {{ submitLabel() }}</button>
-        <button matButton="outlined" type="button" (click)="cancelled.emit()">
-            Return AdminPage</button>
-    </div>
+    @if (imageWarning()) {
+      <p class="field-warning">{{ imageWarning() }}</p>
+    }
+  </div>
+
+  <div class="button">
+    @if (!readOnly()) {
+      <button matButton="outlined" type="submit">
+        {{ submitLabel() }}
+      </button>
+    }
+    <button matButton="outlined" type="button" (click)="cancelled.emit()">
+      Return AdminPage
+    </button>
+  </div>
 </form>

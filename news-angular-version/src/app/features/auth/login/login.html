@@ -1,0 +1,59 @@
+<div class="flex min-h-[65vh] items-center justify-center px-4 py-8">
+  <mat-card class="w-full max-w-md p-6">
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl font-bold">Welcome to News Admin</h1>
+      <p class="mt-1 text-sm text-gray-500">Sign in to continue</p>
+    </div>
+
+    <!-- Dùng (ngSubmit) để hỗ trợ nhấn phím Enter khi đang nhập -->
+    <form (ngSubmit)="handleLogin()" class="flex flex-col gap-3">
+      <mat-form-field class="w-full">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="admin@example.com"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field class="w-full">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          [type]="hidePassword() ? 'password' : 'text'"
+          name="password"
+          [(ngModel)]="password"
+          required
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hidePassword.set(!hidePassword())"
+          aria-label="Toggle password visibility"
+        >
+          <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <div class="mb-2 flex items-center justify-between text-sm">
+        <mat-checkbox name="rememberMe" [(ngModel)]="rememberMe">
+          Remember me
+        </mat-checkbox>
+        <a routerLink="/" class="text-blue-600 hover:underline">Back to Home</a>
+      </div>
+
+      <button
+        matButton="filled"
+        type="submit"
+        class="w-full"
+        [disabled]="isLoading()"
+      >
+        {{ isLoading() ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+  </mat-card>
+</div>

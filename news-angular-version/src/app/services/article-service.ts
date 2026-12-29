@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { Article, ArticleInputRequest, ArticleStatusRequest } from '../models/article';
 
 @Injectable({ providedIn: 'root' })
@@ -8,7 +9,7 @@ import { Article, ArticleInputRequest, ArticleStatusRequest } from '../models/ar
 export class ArticleService {
 
   private readonly http = inject(HttpClient);
-  private readonly url = 'http://localhost:5020/api/articles';
+  private readonly url = `${environment.baseUrl}/articles`;
 
   public getAll(): Observable<Article[]> {
     return this.http.get<Article[]>(this.url);      

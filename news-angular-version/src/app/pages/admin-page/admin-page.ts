@@ -5,6 +5,7 @@ import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { Article } from '../../models/article';
 import { ArticleService } from '../../services/article-service';
+import { AuthApiService } from '../../services/api/auth.service';
 
 @Component({
   imports: [MatButton, MatTableModule, RouterLink, DatePipe],
@@ -16,6 +17,7 @@ export class AdminPage {
 
   private readonly service = inject(ArticleService);
   private readonly articles = signal<Article[]>([]);
+  protected readonly canCreate = inject(AuthApiService).canCreateArticle;
 
   constructor() {
     this.loadArticles();
@@ -30,9 +32,6 @@ export class AdminPage {
 
   protected readonly sortedArticles = computed(() =>
     [...this.articles()].sort(
-      // (a, b) => {        
-      //   return a.status - b.status || a.createdAt.localeCompare(b.createdAt);
-      // }
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     ),
   );

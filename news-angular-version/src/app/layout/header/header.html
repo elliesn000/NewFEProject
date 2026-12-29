@@ -25,10 +25,20 @@
 
     </div>
 
-    <button class="flex gap-1 items-center" (click)="openDialogLogin()">
+    @if (authService.isLoggedIn()) {
+    <a routerLink="/admin" class="mr-2 font-medium text-blue-600 hover:underline">
+      Admin
+    </a>
+    <button type="button" class="flex cursor-pointer items-center gap-1" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span class="hidden md:inline">Log Out</span>
+    </button>
+    } @else {
+    <a routerLink="/auth/login" class="flex items-center gap-1 hover:text-blue-600">
       <i class="fa-solid fa-circle-user"></i>
       <span class="hidden md:inline">Log In</span>
-    </button>
+    </a>
+    }
 
 
   </mat-toolbar>

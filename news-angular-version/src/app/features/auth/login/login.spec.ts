@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { LoginDialog } from './login-dialog';
+import { Login } from './login';
 
-describe('LoginDialog', () => {
-  let component: LoginDialog;
-  let fixture: ComponentFixture<LoginDialog>;
+describe('Login', () => {
+  let component: Login;
+  let fixture: ComponentFixture<Login>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoginDialog],
+      imports: [Login],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(LoginDialog);
+    fixture = TestBed.createComponent(Login);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
