@@ -9,10 +9,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = authService.getToken();
 
-  const isAuthEndpoint =
-    req.url.includes('/auth/login') ||
-    req.url.includes('/auth/register') ||
-    req.url.includes('/auth/refresh');
+const isAuthEndpoint =
+  req.url.includes('/users/login') ||
+  req.url.includes('/auth/refresh');
 
   if (isAuthEndpoint) {
     return next(req);

@@ -5,14 +5,16 @@ import { environment } from '../../environments/environment';
 import { Article, ArticleInputRequest, ArticleStatusRequest } from '../models/article';
 
 @Injectable({ providedIn: 'root' })
-
 export class ArticleService {
-
   private readonly http = inject(HttpClient);
   private readonly url = `${environment.baseUrl}/articles`;
 
   public getAll(): Observable<Article[]> {
-    return this.http.get<Article[]>(this.url);      
+    return this.http.get<Article[]>(this.url);
+  }
+
+  public getAllAdmin(): Observable<Article[]> {
+    return this.http.get<Article[]>(`${this.url}/admin`);
   }
 
   public getById(id: number): Observable<Article> {
@@ -20,15 +22,14 @@ export class ArticleService {
   }
 
   public add(article: ArticleInputRequest): Observable<Article> {
-    return this.http.post<Article>(this.url, article);
+    return this.http.post<Article>(`${this.url}/admin/create`, article);
   }
 
   public update(id: number, article: ArticleInputRequest): Observable<Article> {
-    return this.http.put<Article>(`${this.url}/${id}`, article);
+    return this.http.put<Article>(`${this.url}/admin/${id}/edit`, article);
   }
 
   public updateStatus(id: number, status: ArticleStatusRequest): Observable<void> {
-    return this.http.patch<void>(`${this.url}/${id}/status`, status );
+    return this.http.patch<void>(`${this.url}/admin/${id}/status`, status);
   }
-
 }

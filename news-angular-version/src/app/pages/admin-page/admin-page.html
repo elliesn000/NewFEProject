@@ -1,4 +1,6 @@
-<button matButton="outlined" routerLink="/admin/create">Create New</button>
+@if (canCreate()) {
+  <button matButton="outlined" routerLink="/admin/create">Create New</button>
+}
 
 <table mat-table [dataSource]="sortedArticles()" class="m-20px w-full mat-shadow-2">
   <ng-container matColumnDef="id">

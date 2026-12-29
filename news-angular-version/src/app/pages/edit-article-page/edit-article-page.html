@@ -6,13 +6,13 @@
 
     <app-article-form
       [articleInput]="ar"
-      [readOnly]="!canEdit()"
+      [readOnly]="!canEdit() || ar.status === 'Published'"
       submitLabel="Save"
       (saved)="onSaved($event)"
       (cancelled)="backToAdmin()"
     />
 
-    @if (canChangeStatus()) {
+    @if (canChangeStatus() && ar.status === 'Draft') {
       <app-status-form
         [articleInput]="ar"
         submitLabel="Update status"

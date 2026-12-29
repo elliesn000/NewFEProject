@@ -24,7 +24,7 @@ export interface RefreshRequest {
 
 export interface AuthResponse {
   token: string;
-  refreshToken: string;
+  refreshToken?: string;
 }
 
 const AUTH_TOKEN_KEY = 'auth_token';
@@ -33,7 +33,7 @@ const REFRESH_TOKEN_KEY = 'refresh_token';
 @Injectable({ providedIn: 'root' })
 export class AuthApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${environment.baseUrl}/auth`;
+  private readonly baseUrl = `${environment.baseUrl}/users`;
 
   private readonly loggedInSignal = signal<boolean>(!!this.getToken());
   private readonly roleSignal = signal<UserRole | null>(
@@ -62,36 +62,18 @@ export class AuthApiService {
   login(request: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/login`, request).pipe(
       tap((response) => {
-        if (response.token && response.refreshToken) {
+        if (response.token) {
           this.saveTokens(response.token, response.refreshToken);
         }
       }),
     );
   }
 
-  register(request: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/register`, request).pipe(
-      tap((response) => {
-        if (response.token && response.refreshToken) {
-          this.saveTokens(response.token, response.refreshToken);
-        }
-      }),
-    );
-  }
-
-  refresh(request: RefreshRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/refresh`, request).pipe(
-      tap((response) => {
-        if (response.token && response.refreshToken) {
-          this.saveTokens(response.token, response.refreshToken);
-        }
-      }),
-    );
-  }
-
-  private saveTokens(token: string, refreshToken: string): void {
+  private saveTokens(token: string, refreshToken?: string): void {
     localStorage.setItem(AUTH_TOKEN_KEY, token);
-    localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+    if (refreshToken) {
+      localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+    }
     this.loggedInSignal.set(true);
     this.roleSignal.set(this.decodeRoleFromToken(token));
   }
@@ -136,8 +118,8 @@ export class AuthApiService {
       );
 
       const payload = JSON.parse(jsonPayload) as Record<string, unknown>;
-    
-      
+
+
       const rawRole =
         payload['role'] ??
         payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
