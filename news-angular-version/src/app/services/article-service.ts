@@ -32,4 +32,8 @@ export class ArticleService {
   public updateStatus(id: number, status: ArticleStatusRequest): Observable<void> {
     return this.http.patch<void>(`${this.url}/admin/${id}/status`, status);
   }
+
+  public softDelete(id: number): Observable<Article> {
+    return this.http.patch<Article>(`${this.url}/admin/${id}/softDelete`, null);
+  }
 }

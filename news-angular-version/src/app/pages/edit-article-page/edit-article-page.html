@@ -1,21 +1,43 @@
 <div class="p-5">
   @if (article(); as ar) {
-  <h2 class="text-2xl font-bold mb-4">
-    {{ canEdit() && ar.status !== 'Published' ? 'Edit article' : 'Article details (Read-only)' }}
-  </h2>
+    <h2 class="text-2xl font-bold mb-4">
+      {{ canEdit() && ar.status !== 'Published' ? 'Edit article' : 'Article details (Read-only)' }}
+    </h2>
 
-  <app-article-form [articleInput]="ar" [readOnly]="!canEdit() || ar.status === 'Published'" submitLabel="Save"
-    (saved)="onSaved($event)" (cancelled)="backToAdmin()" />
+    <app-article-form
+      [articleInput]="ar"
+      [readOnly]="!canEdit() || ar.status === 'Published'"
+      submitLabel="Save"
+      (saved)="onSaved($event)"
+      (cancelled)="backToAdmin()"
+    />
 
-  @if (canChangeStatus() && ar.status === 'Draft') {
-  <app-status-form [articleInput]="ar" submitLabel="Update status" (saved)="onStatusSaved($event)" />
+    @if (canChangeStatus() && ar.status === 'Draft') {
+      <app-status-form
+        [articleInput]="ar"
+        submitLabel="Update status"
+        (saved)="onStatusSaved($event)"
+      />
+    } @else {
+      <p class="mt-4 text-sm text-gray-600">
+        Current status: <strong class="text-gray-900">{{ ar.status }}</strong>
+      </p>
+    }
+
+  
+      <div class="mt-6">
+        <button
+          matButton="outlined"
+          type="button"
+          class="!text-red-600 !border-red-600"
+          (click)="onDelete()"
+        >
+          Delete Article
+        </button>
+      </div>
+    
   } @else {
-  <p class="mt-4 text-sm text-gray-600">
-    Current status: <strong class="text-gray-900">{{ ar.status }}</strong>
-  </p>
-  }
-  } @else {
-  <p>Post not found</p>
-  <a routerLink="/admin">Return</a>
+    <p>Post not found</p>
+    <a routerLink="/admin">Return</a>
   }
 </div>

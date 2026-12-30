@@ -59,6 +59,11 @@ export class AuthApiService {
     return role === 'MarketingManager' || role === 'SuperAdmin';
   });
 
+  readonly canDeleteArticle = computed(() => {
+    return true;
+    // return this.roleSignal() === 'SuperAdmin';
+  });
+
   login(request: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/login`, request).pipe(
       tap((response) => {

@@ -1,5 +1,6 @@
 import { Component, inject, input, OnInit, signal, numberAttribute } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { MatButton } from '@angular/material/button';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Article, ArticleInputRequest, ArticleStatusRequest } from '../../models/article';
 import { ArticleService } from '../../services/article-service';
@@ -9,7 +10,7 @@ import { StatusForm } from '../../forms/status-form/status-form';
 
 @Component({
   selector: 'app-page-edit-article',
-  imports: [ArticleForm, RouterLink, StatusForm],
+  imports: [ArticleForm, RouterLink, StatusForm, MatButton],
   templateUrl: './edit-article-page.html',
 })
 export class EditArticlePage implements OnInit {
@@ -24,6 +25,7 @@ export class EditArticlePage implements OnInit {
 
   protected readonly canEdit = this.authService.canEditArticle;
   protected readonly canChangeStatus = this.authService.canPublishArticle;
+  protected readonly canDelete = this.authService.canDeleteArticle;
 
   ngOnInit() {
     this.loadArticle();
@@ -60,6 +62,19 @@ export class EditArticlePage implements OnInit {
         this.snackBar.open('status updated!', 'close', { duration: 3000 });
       },
       error: () => this.snackBar.open('update status failed', 'close', { duration: 3000 }),
+    });
+  }
+
+  protected onDelete() {
+    if (!this.canDelete()) return;
+    if (!confirm('Are you sure you want to delete this article?')) return;
+
+    this.service.softDelete(this.id()).subscribe({
+      next: () => {
+        this.snackBar.open('Article deleted!', 'Close', { duration: 3000 });
+        this.router.navigate(['/admin']);
+      },
+      error: () => this.snackBar.open('Delete failed', 'Close', { duration: 3000 }),
     });
   }
 
